@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>OpenAI Streaming Demo</title>
+  </head>
+  <body>
+    <h1>Streaming Output</h1>
+    <div id="output" style="white-space: pre-wrap"></div>
+    <script>
+      const output = document.getElementById("output");
+      const es = new EventSource("/stream?prompt=Write a short poem about AI");
+      es.onmessage = (event) => {
+        output.textContent += event.data;
+      };
+    </script>
+  </body>
+</html>
